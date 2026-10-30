@@ -39,16 +39,16 @@ uv sync --locked --extra rsl-rl
 uv run pytest
 
 # 列出环境，找到 ZLab-Velocity-Unitree-G1
-./z_lab.sh -l
+./hjn_lab.sh -l
 
 # GPU 上先运行一次短训练，确认完整链路
-./z_lab.sh -t --task ZLab-Velocity-Unitree-G1 --num_envs 16 --max_iterations 2
+./hjn_lab.sh -t --task ZLab-Velocity-Unitree-G1 --num_envs 16 --max_iterations 2
 
 # 短训练成功后再扩大规模；默认配置使用 4096 个并行环境
-./z_lab.sh -t --task ZLab-Velocity-Unitree-G1
+./hjn_lab.sh -t --task ZLab-Velocity-Unitree-G1
 
 # 播放指定检查点
-./z_lab.sh -p --task ZLab-Velocity-Unitree-G1 --checkpoint <检查点路径>
+./hjn_lab.sh -p --task ZLab-Velocity-Unitree-G1 --checkpoint <检查点路径>
 ```
 
 当前模型包含 `OmniPBR.mdl` 材质引用，场景还使用 NVIDIA 在线材质和天空纹理。这些运行时资源不在本目录里，首次使用时需确认所选后端能够解析或下载。静态检查通过不等于 GPU 训练已经成功。

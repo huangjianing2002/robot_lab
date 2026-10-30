@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# z_lab 统一入口脚本。
+# hjn_lab 统一入口脚本。
 # -i/--install: 初始化 Git LFS、拉取大文件、创建 uv 虚拟环境并安装依赖
 # -l/--list:    列出已注册任务
 # -t/--train:   使用 rsl_rl 运行训练
@@ -103,20 +103,20 @@ case "${1:-}" in
     -h|--help|"")
         cat <<'EOF'
 用法：
-  ./z_lab.sh -i                         初始化环境并拉取 Git LFS 资产
-  ./z_lab.sh -l                         列出已注册训练任务
-  ./z_lab.sh -t --task <任务名称>        使用 rsl_rl 训练
-  ./z_lab.sh -p --task <任务名称>        播放已训练策略
+  ./hjn_lab.sh -i                         初始化环境并拉取 Git LFS 资产
+  ./hjn_lab.sh -l                         列出已注册训练任务
+  ./hjn_lab.sh -t --task <任务名称>        使用 rsl_rl 训练
+  ./hjn_lab.sh -p --task <任务名称>        播放已训练策略
 
 示例：
-  ./z_lab.sh -i
-  ./z_lab.sh -t --task ZLab-Velocity-Unitree-G1
-  ./z_lab.sh -p --task ZLab-Velocity-Unitree-G1 --checkpoint <检查点路径>
+  ./hjn_lab.sh -i
+  ./hjn_lab.sh -t --task ZLab-Velocity-Unitree-G1
+  ./hjn_lab.sh -p --task ZLab-Velocity-Unitree-G1 --checkpoint <检查点路径>
 
 所有未识别参数都会继续传递给对应的 Isaac Lab 入口。
 EOF
         ;;
     *)
-        die "未知选项 '$1'。使用 './z_lab.sh --help' 查看用法。"
+        die "未知选项 '$1'。使用 './hjn_lab.sh --help' 查看用法。"
         ;;
 esac
