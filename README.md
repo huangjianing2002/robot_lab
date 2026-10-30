@@ -60,3 +60,5 @@ uv run pytest
 USD 模型由 `.gitattributes` 指定使用 Git LFS。训练结果默认保存到 `logs/`，被 `.gitignore` 忽略；需要继续训练或回放时单独传输检查点。每次训练前可用 `git rev-parse HEAD` 记录代码版本。
 
 原项目版权说明见 `LICENSE`，复制时保留了源文件的既有版权说明。
+
+学习记录：已完成 Git 仓库初始化、SSH 认证和首次上传。
