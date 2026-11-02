@@ -8,3 +8,5 @@
 
 *.bat text eol=crlf
 *.sh text eol=lf
+
+*.[sS][tT][lL] filter=lfs diff=lfs merge=lfs -text

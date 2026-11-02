@@ -8,9 +8,9 @@ requires = ["uv_build>=0.12.6,<0.13"]
 build-backend = "uv_build"
 
 [project]
-name = "z_lab"
+name = "hjn_lab"
 version = "0.1.0"
-description = "Isaac Lab environments for z_lab."
+description = "Isaac Lab environments for hjn_lab."
 readme = "README.md"
 license = { file = "LICENSE" }
 authors = [
@@ -22,7 +22,7 @@ dependencies = [
 ]
 
 [project.entry-points."isaaclab.tasks"]
-z_lab = "z_lab.tasks"
+hjn_lab = "hjn_lab.tasks"
 
 [project.optional-dependencies]
 all = ["isaaclab[all]==3.0.0"]
@@ -91,7 +91,7 @@ override-dependencies = [
 "torchvision" = { index = "pytorch-cu130" }
 
 [tool.uv.build-backend]
-module-name = "z_lab"
+module-name = "hjn_lab"
 
 [tool.ruff]
 line-length = 120
@@ -101,7 +101,7 @@ target-version = "py312"
 select = ["E", "F", "I", "UP", "B", "SIM"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["z_lab"]
+known-first-party = ["hjn_lab"]
 section-order = [
     "future",
     "standard-library",

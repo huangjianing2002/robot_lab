@@ -8,8 +8,8 @@
 
 set -euo pipefail
 
-Z_LAB_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "${Z_LAB_PATH}"
+HJN_LAB_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "${HJN_LAB_PATH}"
 
 die() {
     echo "[错误] $*" >&2
@@ -37,7 +37,7 @@ install_project() {
 
     echo "[信息] 同步项目依赖。"
     uv sync --extra rsl-rl
-    echo "[完成] z_lab 安装完成。"
+    echo "[完成] hjn_lab 安装完成。"
 }
 
 run_train() {
