@@ -1,0 +1,116 @@
+{
+  "schema_version": "humanoid_amp_v1",
+  "source_file": "part2.npz",
+  "source_sha256": "8821cf3b002a0d3754d7a463c2ba0ad491641e75ffc60bed78d53e3622a3873f",
+  "frames": 801,
+  "frame_dt": 0.03333333333333333,
+  "duration_between_endpoints_s": 26.666666666666668,
+  "feature_dim": 76,
+  "feature_slices": {
+    "joint_position": [
+      0,
+      27
+    ],
+    "joint_velocity": [
+      27,
+      54
+    ],
+    "feet_sole_position_root": [
+      54,
+      60
+    ],
+    "forearm_endpoint_position_root": [
+      60,
+      66
+    ],
+    "root_linear_velocity_body": [
+      66,
+      69
+    ],
+    "root_angular_velocity_body": [
+      69,
+      72
+    ],
+    "projected_gravity_body": [
+      72,
+      75
+    ],
+    "root_height_above_floor": [
+      75,
+      76
+    ]
+  },
+  "joint_names": [
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_hip_yaw_joint",
+    "left_knee_joint",
+    "left_ankle_pitch_joint",
+    "left_ankle_roll_joint",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_hip_yaw_joint",
+    "right_knee_joint",
+    "right_ankle_pitch_joint",
+    "right_ankle_roll_joint",
+    "waist_yaw_joint",
+    "waist_roll_joint",
+    "waist_pitch_joint",
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "right_wrist_pitch_joint"
+  ],
+  "point_body_names": [
+    "left_ankle_roll_link",
+    "right_ankle_roll_link",
+    "left_wrist_pitch_link",
+    "right_wrist_pitch_link"
+  ],
+  "reference_frame": "pelvis local; velocities and gravity in instantaneous root body frame",
+  "rotation_convention": "quaternion xyzw",
+  "units": "metres, radians, seconds; gravity is a unit direction",
+  "sole_offsets_local": [
+    [
+      0.009990021586418166,
+      -5.3152441978426834e-05,
+      -0.0430000014603138
+    ],
+    [
+      0.009990029036998756,
+      5.314499139781603e-05,
+      -0.0430000014603138
+    ]
+  ],
+  "hand_offset_local": [
+    0.0,
+    0.0,
+    -0.05
+  ],
+  "floor_estimate_world_z_m": 0.00040397912502646016,
+  "quality_thresholds": {
+    "joint_limit_tolerance_rad": 0.01,
+    "joint_speed_rad_s": 40.0,
+    "foot_penetration_m": 0.03
+  },
+  "valid_frames": 801,
+  "valid_transitions": 800,
+  "flagged_frame_indices": {
+    "joint_limit": [],
+    "joint_speed": [],
+    "foot_below_estimated_floor": []
+  },
+  "max_joint_limit_violation_rad": 0.0,
+  "max_abs_recomputed_joint_velocity_rad_s": 7.999999970197678,
+  "max_adjacent_joint_step_rad": 0.2666667103767395,
+  "minimum_foot_height_relative_estimated_floor_m": -0.0018702617827569823,
+  "warnings": []
+}

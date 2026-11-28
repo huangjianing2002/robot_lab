@@ -1,0 +1,148 @@
+{
+  "schema_version": "humanoid_amp_v1",
+  "speed_factor": 1.0,
+  "source_sha256": {
+    "part1.npz": "36f0b67959399100fdbd4c719d35f7c9ef2b3243ab80f620ee8a42654c303873",
+    "part2.npz": "9936ab4e8e9510c46f510449778a5fc15884610445c1fcc9452d5eefc1234ccd"
+  },
+  "target_ranges": {
+    "left_hip_pitch_joint": [
+      -1.0280843770503998,
+      0.37322481989860534
+    ],
+    "left_hip_roll_joint": [
+      -0.08464846872214998,
+      0.5296117958426475
+    ],
+    "left_hip_yaw_joint": [
+      -0.7068583470573,
+      0.7068583470573
+    ],
+    "left_knee_joint": [
+      0.13000000715255738,
+      1.349395763874054
+    ],
+    "left_ankle_pitch_joint": [
+      -0.5390756011009217,
+      0.45008681356906893
+    ],
+    "left_ankle_roll_joint": [
+      -0.23561946000000003,
+      0.23561946000000003
+    ],
+    "right_hip_pitch_joint": [
+      -1.0280843770503998,
+      0.37322481989860534
+    ],
+    "right_hip_roll_joint": [
+      -0.5296117958426475,
+      0.08464846872214998
+    ],
+    "right_hip_yaw_joint": [
+      -0.7068583470573,
+      0.7068583470573
+    ],
+    "right_knee_joint": [
+      0.13000000715255738,
+      1.349395763874054
+    ],
+    "right_ankle_pitch_joint": [
+      -0.5390756011009217,
+      0.45008681356906893
+    ],
+    "right_ankle_roll_joint": [
+      -0.23561946000000003,
+      0.23561946000000003
+    ],
+    "waist_yaw_joint": [
+      -0.13995884254574775,
+      0.1928677959740162
+    ],
+    "waist_roll_joint": [
+      -0.1777951852977276,
+      0.22283332943916323
+    ],
+    "waist_pitch_joint": [
+      -0.13002231918275356,
+      0.1808410470187664
+    ],
+    "left_shoulder_pitch_joint": [
+      -0.25742985904216764,
+      0.4415648147463799
+    ],
+    "left_shoulder_roll_joint": [
+      0.013089995000000076,
+      0.3340160343050957
+    ],
+    "left_shoulder_yaw_joint": [
+      -0.5005518195033074,
+      0.16839853882789613
+    ],
+    "left_elbow_joint": [
+      -1.1912798655033112,
+      -0.345234670639038
+    ],
+    "left_wrist_roll_joint": [
+      -0.05163621575222351,
+      0.051136962568853056
+    ],
+    "left_wrist_pitch_joint": [
+      -0.05891494129784405,
+      0.05240960798459128
+    ],
+    "right_shoulder_pitch_joint": [
+      -0.15000000000000002,
+      0.535727026462555
+    ],
+    "right_shoulder_roll_joint": [
+      -0.31061551392078396,
+      -0.013089995000000076
+    ],
+    "right_shoulder_yaw_joint": [
+      -0.22589294612407684,
+      0.34351306170225143
+    ],
+    "right_elbow_joint": [
+      -1.0655148756504058,
+      -0.3231584388017654
+    ],
+    "right_wrist_roll_joint": [
+      -0.05129596725222655,
+      0.05071570923784748
+    ],
+    "right_wrist_pitch_joint": [
+      -0.059378279903903604,
+      0.05193573600612581
+    ]
+  },
+  "reference_coverage": {
+    "left_hip_pitch_joint": 0.9965753424657534,
+    "left_hip_roll_joint": 0.817351598173516,
+    "left_hip_yaw_joint": 1.0,
+    "left_knee_joint": 0.9994292237442922,
+    "left_ankle_pitch_joint": 0.997716894977169,
+    "left_ankle_roll_joint": 0.9874429223744292,
+    "right_hip_pitch_joint": 0.9971461187214612,
+    "right_hip_roll_joint": 0.9657534246575342,
+    "right_hip_yaw_joint": 0.9577625570776256,
+    "right_knee_joint": 0.9971461187214612,
+    "right_ankle_pitch_joint": 1.0,
+    "right_ankle_roll_joint": 0.9800228310502284,
+    "waist_yaw_joint": 1.0,
+    "waist_roll_joint": 0.9988584474885844,
+    "waist_pitch_joint": 1.0,
+    "left_shoulder_pitch_joint": 0.9960045662100456,
+    "left_shoulder_roll_joint": 0.9811643835616438,
+    "left_shoulder_yaw_joint": 0.997716894977169,
+    "left_elbow_joint": 0.9897260273972602,
+    "left_wrist_roll_joint": 1.0,
+    "left_wrist_pitch_joint": 1.0,
+    "right_shoulder_pitch_joint": 0.9971461187214612,
+    "right_shoulder_roll_joint": 0.9965753424657534,
+    "right_shoulder_yaw_joint": 0.9931506849315068,
+    "right_elbow_joint": 0.9937214611872146,
+    "right_wrist_roll_joint": 1.0,
+    "right_wrist_pitch_joint": 1.0
+  },
+  "note": "Humanoid 27-DOF 原速参考，左右腿动作范围按 URDF 轴镜像匹配。"
+}

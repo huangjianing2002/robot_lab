@@ -1,0 +1,24 @@
+{
+  "repository": "https://github.com/EncosTech/hunter130_train",
+  "commit": "c80db6934dabd2dcb2699dde915a42587d291842",
+  "visualization_source": "legged_lab/envs/hunter130/datasets/motion_vis/walk1_subject1_hunter130_gmr.txt",
+  "visualization_source_sha256": "e97ce86b02afdb5cbf51e939beca3f2bf62b64499aaa93af14fcef92b5fede42",
+  "parts": [
+    {
+      "part": 1,
+      "source_start_frame": 140,
+      "source_end_frame_inclusive": 1090,
+      "frames": 951,
+      "max_joint_match_l2_rad": 1.7917589123413144e-06,
+      "amp_sha256": "db7342bba66cd6a29cd034500f17a4a35dab63faa5914008dac3d8ca220d9f10"
+    },
+    {
+      "part": 2,
+      "source_start_frame": 2590,
+      "source_end_frame_inclusive": 3390,
+      "frames": 801,
+      "max_joint_match_l2_rad": 1.7073371078931164e-06,
+      "amp_sha256": "500179d1ffca3c773dabf88dbc5e6d98f2b442a3de9dd63aabf89b049198dd5b"
+    }
+  ]
+}

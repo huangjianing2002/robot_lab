@@ -1,0 +1,127 @@
+{
+  "speed_factor": 1.0,
+  "source_sha256": {
+    "part1.npz": "18dd5e1e7cecf9adaf247bc09535f3a0d8823afbd2a69b6c71638c1fb7e84aa4",
+    "part2.npz": "629511c5f44e24eadf50f9b84e52260e5125eff2b263a141e3f90f08cfebd6b8"
+  },
+  "target_ranges": {
+    "left_hip_pitch_joint": [
+      -0.8633177936077119,
+      0.21664294838905335
+    ],
+    "left_hip_roll_joint": [
+      -0.3107501339912414,
+      0.49997652649879454
+    ],
+    "left_hip_yaw_joint": [
+      -0.9979199695587159,
+      0.9979199695587159
+    ],
+    "left_knee_joint": [
+      0.1631821024417877,
+      1.3361549687385552
+    ],
+    "left_ankle_pitch_joint": [
+      -0.412552564740181,
+      0.4390900075435634
+    ],
+    "left_ankle_roll_joint": [
+      -0.23561946000000003,
+      0.23561946000000003
+    ],
+    "right_hip_pitch_joint": [
+      -0.8633177936077119,
+      0.21664294838905335
+    ],
+    "right_hip_roll_joint": [
+      -0.49997652649879454,
+      0.3107501339912414
+    ],
+    "right_hip_yaw_joint": [
+      -0.9979199695587159,
+      0.9979199695587159
+    ],
+    "right_knee_joint": [
+      0.1631821024417877,
+      1.3361549687385552
+    ],
+    "right_ankle_pitch_joint": [
+      -0.412552564740181,
+      0.4390900075435634
+    ],
+    "right_ankle_roll_joint": [
+      -0.23561946000000003,
+      0.23561946000000003
+    ],
+    "waist_yaw_joint": [
+      -0.13658317536115647,
+      0.19081509858369805
+    ],
+    "waist_roll_joint": [
+      -0.1758945117890835,
+      0.2166221517324447
+    ],
+    "waist_pitch_joint": [
+      -0.13044628053903579,
+      0.1761977735161781
+    ],
+    "left_shoulder_pitch_joint": [
+      -0.34464936196804047,
+      0.3637099134922025
+    ],
+    "left_shoulder_roll_joint": [
+      0.013089995000000076,
+      0.3541878050565718
+    ],
+    "left_shoulder_yaw_joint": [
+      -0.5857504272460938,
+      0.08109978210180985
+    ],
+    "left_elbow_joint": [
+      -1.1812261128425598,
+      -0.30085188031196897
+    ],
+    "right_shoulder_pitch_joint": [
+      -0.20316225081682204,
+      0.4422115808725355
+    ],
+    "right_shoulder_roll_joint": [
+      -0.3375811278820038,
+      -0.013089995000000076
+    ],
+    "right_shoulder_yaw_joint": [
+      -0.087964551076293,
+      0.4432922601699828
+    ],
+    "right_elbow_joint": [
+      -1.0221869838237763,
+      -0.2671766811609269
+    ]
+  },
+  "reference_coverage": {
+    "left_hip_pitch_joint": 0.9942495687176538,
+    "left_hip_roll_joint": 1.0,
+    "left_hip_yaw_joint": 1.0,
+    "left_knee_joint": 1.0,
+    "left_ankle_pitch_joint": 0.9971247843588269,
+    "left_ankle_roll_joint": 0.968372627947096,
+    "right_hip_pitch_joint": 0.9982748706152962,
+    "right_hip_roll_joint": 0.9976998274870615,
+    "right_hip_yaw_joint": 0.99252443933295,
+    "right_knee_joint": 1.0,
+    "right_ankle_pitch_joint": 0.9953996549741231,
+    "right_ankle_roll_joint": 0.9677975848188615,
+    "waist_yaw_joint": 1.0,
+    "waist_roll_joint": 1.0,
+    "waist_pitch_joint": 1.0,
+    "left_shoulder_pitch_joint": 0.9976998274870615,
+    "left_shoulder_roll_joint": 0.9700977573317999,
+    "left_shoulder_yaw_joint": 0.9953996549741231,
+    "left_elbow_joint": 0.9890741805635422,
+    "right_shoulder_pitch_joint": 0.9942495687176538,
+    "right_shoulder_roll_joint": 0.9919493962047153,
+    "right_shoulder_yaw_joint": 0.9948246118458884,
+    "right_elbow_joint": 0.9942495687176538
+  },
+  "note": "原速参考，左右腿动作范围按URDF轴镜像匹配；不保证学习结果严格对称。"
+}

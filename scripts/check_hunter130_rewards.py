@@ -1,16 +1,19 @@
-"""Exercise the first Hunter130 rewards in a real environment, without PPO training."""
+"""Exercise the current Hunter130 rewards in a real environment, without PPO training."""
 
 import torch
 
 from isaaclab.app import launch_simulation
 from isaaclab.envs import ManagerBasedRLEnv
 
+from isaaclab_tasks.utils import resolve_presets
+
 from hjn_lab.assets.robots.hunter130 import HUNTER130_DOF_ORDER
 from hjn_lab.tasks.locomotion.config.hunter130.velocity_env_cfg import Hunter130FlatEnvCfg
 
 
 def main():
-    cfg = Hunter130FlatEnvCfg()
+    # Match the CLI: resolve backend alternatives before launching simulation.
+    cfg = resolve_presets(Hunter130FlatEnvCfg())
     cfg.scene.num_envs = 4
     cfg.seed = 42
     with launch_simulation(cfg, {"visualizer": "none"}):
@@ -27,7 +30,8 @@ def main():
                     assert value.shape == (cfg.scene.num_envs,), (name, value.shape)
                     assert torch.isfinite(value).all(), name
             print(
-                "PASS: 4 environments x 64 steps; all 18 reward terms resolve and return finite per-environment values."
+                f"PASS: 4 environments x 64 steps; all {len(env.reward_manager.active_terms)} reward terms "
+                "resolve and return finite per-environment values."
             )
             print("This is reward integration validation, not a walking policy or a tuned reward benchmark.")
         finally:

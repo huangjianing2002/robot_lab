@@ -1,0 +1,53 @@
+{
+  "revision": "v3_hunter130_matched_knee_bend_aligned_elbows",
+  "source_hand_offset_local": [
+    0.13015,
+    0.0,
+    0.0
+  ],
+  "target_hand_offset_local": [
+    0.0,
+    0.0,
+    -0.05
+  ],
+  "minimum_sampled_arm_clearance_m": 0.009672576830914312,
+  "max_adjacent_joint_step_rad": 0.2666666666665851,
+  "loop_seam_max_joint_step_rad": 0.687660285515848,
+  "source": "motions/hunter130_amp/preview_part1.json",
+  "source_sha256": "0bdf82d3d5c4c0b001325d910f54107b162a7ecf0e5c9e0cf7cd33c0674b49be",
+  "frames": 951,
+  "frame_dt": 0.03333333333333333,
+  "source_dof": 23,
+  "target_dof": 27,
+  "method": "USD FK -> dimension-scaled task targets -> contact anchoring -> bounded whole-body IK",
+  "leg_root_height_scale": 0.9101232096651237,
+  "hip_width_scale": 1.137083047365773,
+  "arm_segment_scales": [
+    [
+      0.9714456418839637,
+      1.269535915674022
+    ],
+    [
+      0.9714456416546853,
+      1.2695359156083341
+    ]
+  ],
+  "source_floor_estimate_m": -0.012015301302249754,
+  "zero_pose_validation_max": {
+    "hunter130": 4.840216524415355e-08,
+    "humanoid": 2.7933096413986533e-08
+  },
+  "foot_target_mean_error_m": 0.0025664307967825117,
+  "foot_target_max_error_m": 0.029045768763434267,
+  "worst_foot_target_frame": 511,
+  "arm_segment_mean_error_m": 0.0013188756645301082,
+  "hand_relative_shoulder_mean_error_m": 0.0018640857871200427,
+  "lowest_foot_box_z_m": -0.00600064951833279,
+  "max_joint_velocity_rad_s": 7.999998959262696,
+  "contact_fraction": [
+    0.6424815983175605,
+    0.6992639327024185
+  ],
+  "solver_evaluation_budget_reached_frames": 0,
+  "limitations": "Kinematic retargeting reference; dynamic feasibility will be learned via AMP + PPO simulation."
+}

@@ -1,7 +1,7 @@
 # Hunter130 23 自由度：Isaac Lab 3.0 接口转换
 
 参考厂家 hunter130_train 固定提交 `c80db6934dabd2dcb2699dde915a42587d291842` 的 `legged_lab/assets/hunter130/hunter130.py`。
-原始配置、URDF 和所引用 mesh 随新资产保存，可检查 `src/hjn_lab/assets/data/models/hunter130_23dof/source/`。
+原始配置、URDF 和所引用 mesh 随新资产保存，可检查 `src/hjn_lab/assets/data/models/hunter130_23dof/source    /`。
 模型本身只有 23 个活动关节，没有手腕关节；不是从 25 自由度模型里只删除两个执行器。
 
 ## 执行器参数

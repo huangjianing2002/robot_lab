@@ -1,0 +1,39 @@
+{
+  "source": "motions/hunter130_amp/preview_part1.json",
+  "source_sha256": "0bdf82d3d5c4c0b001325d910f54107b162a7ecf0e5c9e0cf7cd33c0674b49be",
+  "frames": 951,
+  "frame_dt": 0.03333333333333333,
+  "source_dof": 23,
+  "target_dof": 29,
+  "method": "USD FK -> dimension-scaled task targets -> contact anchoring -> bounded whole-body IK",
+  "leg_root_height_scale": 1.1599895605621247,
+  "hip_width_scale": 0.970974682084799,
+  "arm_segment_scales": [
+    [
+      1.035450416107377,
+      1.72286631796724
+    ],
+    [
+      1.035450416107377,
+      1.72286631796724
+    ]
+  ],
+  "source_floor_estimate_m": -0.012015301302249754,
+  "zero_pose_validation_max": {
+    "hunter130": 4.840216524415355e-08,
+    "g1": 0.0002943591157108564
+  },
+  "foot_target_mean_error_m": 0.001083336278422344,
+  "foot_target_max_error_m": 0.03688436603988337,
+  "worst_foot_target_frame": 413,
+  "arm_segment_mean_error_m": 0.08057322037509085,
+  "hand_relative_shoulder_mean_error_m": 0.017529284961623263,
+  "lowest_foot_box_z_m": -0.0007705246469141835,
+  "max_joint_velocity_rad_s": 18.050216516985238,
+  "contact_fraction": [
+    0.6424815983175605,
+    0.6992639327024185
+  ],
+  "solver_evaluation_budget_reached_frames": 0,
+  "limitations": "Kinematic demonstration only; no torque, balance, self-collision or dynamic feasibility guarantee."
+}

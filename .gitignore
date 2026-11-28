@@ -18,3 +18,10 @@ pyrightconfig.json
 .aws/
 .codex/
 .agents/
+
+# 本地参考仓库、原始重复模型目录与未编译 CAD STL（训练仅依赖编译后的 USD）
+encostech_ref/
+URDF/
+URDF_mini_humanoid/
+USD/
+src/hjn_lab/assets/data/models/humanoid/source/meshes/

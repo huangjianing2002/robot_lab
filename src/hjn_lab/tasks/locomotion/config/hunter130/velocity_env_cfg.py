@@ -1,23 +1,39 @@
 """Hunter130 23-DOF flat-ground velocity-tracking environment."""
 
 import isaaclab.sim as sim_utils
+from isaaclab.managers import ObservationTermCfg as ObsTerm
 from isaaclab.managers import SceneEntityCfg
 from isaaclab.utils import configclass
 
 from hjn_lab.assets.robots.hunter130 import HUNTER130_CFG, HUNTER130_DOF_ORDER
 from hjn_lab.tasks.locomotion import mdp
-from hjn_lab.tasks.locomotion.locomotion_env_cfg import LocomotionEnvCfg
+from hjn_lab.tasks.locomotion.locomotion_env_cfg import LocomotionEnvCfg, ObservationsCfg
 
-from .rewards_cfg import Hunter130FlatRewardsCfg
+from .rewards_cfg import HUNTER130_GAIT_PERIOD, Hunter130FlatRewardsCfg
+
+
+@configclass
+class Hunter130ObservationsCfg(ObservationsCfg):
+    @configclass
+    class PolicyCfg(ObservationsCfg.PolicyCfg):
+        gait_phase = ObsTerm(func=mdp.gait_phase, params={"period": HUNTER130_GAIT_PERIOD})
+
+    @configclass
+    class CriticCfg(ObservationsCfg.CriticCfg):
+        gait_phase = ObsTerm(func=mdp.gait_phase, params={"period": HUNTER130_GAIT_PERIOD})
+
+    policy: PolicyCfg = PolicyCfg()
+    critic: CriticCfg = CriticCfg()
 
 
 @configclass
 class Hunter130FlatEnvCfg(LocomotionEnvCfg):
     rewards: Hunter130FlatRewardsCfg = Hunter130FlatRewardsCfg()
+    observations: Hunter130ObservationsCfg = Hunter130ObservationsCfg()
 
     def __post_init__(self):
         super().__post_init__()
-        self.scene.num_envs = 512
+        self.scene.num_envs = 1024
         self.scene.robot = HUNTER130_CFG.replace(prim_path="{ENV_REGEX_NS}/Robot")
         self.scene.terrain.terrain_type = "plane"
         self.scene.terrain.terrain_generator = None
@@ -30,7 +46,15 @@ class Hunter130FlatEnvCfg(LocomotionEnvCfg):
         # Actor output and joint observations share the explicit 23-DOF order.
         self.actions.joint_position.joint_names = list(HUNTER130_DOF_ORDER)
         self.actions.joint_position.preserve_order = True
-        self.actions.joint_position.scale = 0.25
+        # V2: give sagittal leg joints room to step while retaining smaller
+        # offsets for ankles, lateral joints, waist and arms. Patterns are disjoint.
+        self.actions.joint_position.scale = {
+            ".*_hip_pitch_joint": 0.5,
+            ".*_knee_joint": 0.5,
+            ".*_hip_roll_joint": 0.12,
+            ".*_ankle_roll_joint": 0.15,
+            "^(?!.*_(?:hip_pitch|hip_roll|knee|ankle_roll)_joint$).*": 0.25,
+        }
         self.actions.joint_position.use_default_offset = True
         for group in (self.observations.policy, self.observations.critic):
             for term in (group.joint_pos_rel, group.joint_vel_rel):

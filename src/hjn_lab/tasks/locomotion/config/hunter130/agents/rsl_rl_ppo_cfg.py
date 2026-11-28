@@ -1,4 +1,4 @@
-"""Initial PPO baseline for Hunter130 flat-ground walking."""
+"""PPO settings for the Hunter130 V2 flat-ground walking candidate."""
 
 from isaaclab.utils import configclass
 
@@ -8,11 +8,12 @@ from isaaclab_rl.rsl_rl import RslRlMLPModelCfg, RslRlOnPolicyRunnerCfg, RslRlPp
 @configclass
 class Hunter130FlatPPORunnerCfg(RslRlOnPolicyRunnerCfg):
     num_steps_per_env = 24
-    max_iterations = 10000
+    max_iterations = 3000
     save_interval = 100
     experiment_name = "hunter130_flat"
+    run_name = "v2_gait_1024"
     obs_groups = {"actor": ["policy"], "critic": ["critic"]}
-    # Clip raw actions so 0.25 scaling requests at most +/-0.25 rad from the default pose.
+    # Clip raw actions; joint-specific scales set the target offsets from the default pose.
     clip_actions = 1.0
     actor = RslRlMLPModelCfg(
         hidden_dims=[256, 128, 64],

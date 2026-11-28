@@ -1,0 +1,37 @@
+{
+  "schema_version": "hunter130_amp_v1",
+  "usd_layer_sha256": {
+    "/home/huangjianing/robot_lab_clone/src/hjn_lab/assets/data/models/hunter130_23dof/hunter130/hunter130.usda": "a78cc859a176c30e356a2dc9f86b4bfd3cf9e61eb378e97ed5f8205f6bece7a3",
+    "/home/huangjianing/robot_lab_clone/src/hjn_lab/assets/data/models/hunter130_23dof/hunter130/payloads/Physics/physics.usda": "7ed1aee5d2fd542d9f6d919f505abeae3bdd18775eefcedde3195e5569d0107d",
+    "/home/huangjianing/robot_lab_clone/src/hjn_lab/assets/data/models/hunter130_23dof/hunter130/payloads/materials.usda": "b22c32dbb4ae4c2acbcb953c45c8ff05ca17d50e45b5f1de512890a41c897409",
+    "/home/huangjianing/robot_lab_clone/src/hjn_lab/assets/data/models/hunter130_23dof/hunter130/payloads/geometries.usd": "f531cd6af3f632939709ffcce8786ac7f841c2223e2227b522c1264c9bf409c6",
+    "/home/huangjianing/robot_lab_clone/src/hjn_lab/assets/data/models/hunter130_23dof/hunter130/payloads/base.usda": "e049c626b7c32ba2240b5d8f331e9b767ecc69ef16576cc7f1eeccf65401c185",
+    "/home/huangjianing/robot_lab_clone/src/hjn_lab/assets/data/models/hunter130_23dof/hunter130/payloads/robot.usda": "685bc079cef3540a3494ab8b74fbff466d041d3c83ad0b69d3bd0cedf270197f",
+    "/home/huangjianing/robot_lab_clone/src/hjn_lab/assets/data/models/hunter130_23dof/hunter130/payloads/instances.usda": "850f7c774279bcc323a80b7e2be93d911e1080080ce74276865346969687a0e8"
+  },
+  "zero_pose_validation_max": 4.840216524415355e-08,
+  "producer_sha256": {
+    "scripts/check_hunter130_amp_data.py": "035d983c8c900a10edf41e00466b073ce8f9ed2d23d06251e7fa6511acab1ae8",
+    "src/hjn_lab/amp/reference.py": "64e9cfd7d96b42bc5c59a982ff52a872c2ccaffbc26b7a3221a793d375826667"
+  },
+  "clips": [
+    {
+      "source_file": "preview_part1.json",
+      "frames": 951,
+      "valid_frames": 941,
+      "valid_transitions": 935,
+      "warnings": [
+        "joint_limit: 10帧"
+      ]
+    },
+    {
+      "source_file": "preview_part2.json",
+      "frames": 801,
+      "valid_frames": 798,
+      "valid_transitions": 795,
+      "warnings": [
+        "joint_limit: 3帧"
+      ]
+    }
+  ]
+}

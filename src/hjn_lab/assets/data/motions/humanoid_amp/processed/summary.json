@@ -1,0 +1,32 @@
+{
+  "schema_version": "humanoid_amp_v1",
+  "usd_layer_sha256": {
+    "/home/huangjianing/robot_lab_clone/src/hjn_lab/assets/data/models/humanoid/mini_humanoid/mini_humanoid.usda": "5f4ad6ce724bfd7c01750f6b2427a028e611199ac1bb5f7c1b77054e266f1f37",
+    "/home/huangjianing/robot_lab_clone/src/hjn_lab/assets/data/models/humanoid/mini_humanoid/payloads/Physics/physics.usda": "05f4c7632be6d25f158e2249106586bd60eae065a75ccbc48166545f6cd59ac3",
+    "/home/huangjianing/robot_lab_clone/src/hjn_lab/assets/data/models/humanoid/mini_humanoid/payloads/base.usda": "a9dadb3c17b029a14fd111e067e157b1eef96cc13c399214c298d84f82c722ad",
+    "/home/huangjianing/robot_lab_clone/src/hjn_lab/assets/data/models/humanoid/mini_humanoid/payloads/robot.usda": "1cd2c6eaf1be7ad29e6acb5da0387a47dffa00458862787b3cdb6ac5acd6aa23",
+    "/home/huangjianing/robot_lab_clone/src/hjn_lab/assets/data/models/humanoid/mini_humanoid/payloads/geometries.usd": "056a8a50bee35bf2e865f0073ab94efcc9ff987d6d291dd3313ff9f2599d0e44",
+    "/home/huangjianing/robot_lab_clone/src/hjn_lab/assets/data/models/humanoid/mini_humanoid/payloads/instances.usda": "4e9a76575647545aa04786302373d3b267212a9400f15aa236b1c83c9f6dad79"
+  },
+  "zero_pose_validation_max": 2.7933096413986533e-08,
+  "producer_sha256": {
+    "scripts/prepare_humanoid_amp.py": "61a5787963305569b14827caeaae1e8a029231c9c389027cb441929277112b64",
+    "src/hjn_lab/amp/reference.py": "d8408c20c7c166e0a2818f7b6c52acc0a06095dd074701018be8c31a0ae93ab1"
+  },
+  "clips": [
+    {
+      "source_file": "part1.npz",
+      "frames": 951,
+      "valid_frames": 951,
+      "valid_transitions": 950,
+      "warnings": []
+    },
+    {
+      "source_file": "part2.npz",
+      "frames": 801,
+      "valid_frames": 801,
+      "valid_transitions": 800,
+      "warnings": []
+    }
+  ]
+}
