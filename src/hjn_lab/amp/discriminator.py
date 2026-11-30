@@ -53,6 +53,7 @@ class AmpDiscriminatorConfig:
     gradient_penalty: float = 5.0
     weight_decay: float = 1e-5
     head_weight_decay: float | None = None
+    input_noise_std: float = 0.0
     max_grad_norm: float = 5.0
 
 
@@ -108,8 +109,10 @@ class AmpDiscriminatorTrainer:
         values = asdict(self.config)
         if any(not np.isfinite(values[k]) or values[k] <= 0 for k in ["pair_dt", "learning_rate", "max_grad_norm"]):
             raise ValueError("时间间隔、学习率和梯度上限必须为有限正数")
-        if any(not np.isfinite(values[k]) or values[k] < 0 for k in ["gradient_penalty", "weight_decay"]):
-            raise ValueError("梯度惩罚和权重衰减必须为有限非负数")
+        if any(
+            not np.isfinite(values[k]) or values[k] < 0 for k in ["gradient_penalty", "weight_decay", "input_noise_std"]
+        ):
+            raise ValueError("梯度惩罚、权重衰减和输入噪声标准差必须为有限非负数")
         head_wd = self.config.head_weight_decay
         if head_wd is not None and (not np.isfinite(head_wd) or head_wd < 0):
             raise ValueError("输出层权重衰减必须为有限非负数或None")
@@ -132,10 +135,13 @@ class AmpDiscriminatorTrainer:
         self.model.normalized_pairs(policy_current, policy_next)
         if update_normalizer:
             self.model.normalizer.update(torch.cat((expert_current, expert_next, policy_current, policy_next)).detach())
-        expert = (
-            self.model.normalized_pairs(expert_current.detach(), expert_next.detach()).detach().requires_grad_(True)
-        )
-        policy = self.model.normalized_pairs(policy_current.detach(), policy_next.detach()).detach()
+        expert_norm = self.model.normalized_pairs(expert_current.detach(), expert_next.detach()).detach()
+        policy_norm = self.model.normalized_pairs(policy_current.detach(), policy_next.detach()).detach()
+        if self.config.input_noise_std > 0.0:
+            expert_norm = expert_norm + self.config.input_noise_std * torch.randn_like(expert_norm)
+            policy_norm = policy_norm + self.config.input_noise_std * torch.randn_like(policy_norm)
+        expert = expert_norm.requires_grad_(True)
+        policy = policy_norm
         expert_score = self.model.network(expert).squeeze(-1)
         policy_score = self.model.network(policy).squeeze(-1)
         classification = 0.5 * ((expert_score - 1).square().mean() + (policy_score + 1).square().mean())

@@ -133,7 +133,10 @@ def test_humanoid_amp_registration_adaptive_gait_and_sim2real_cfg():
     assert env_cfg.scene.num_envs == 4096
     assert env_cfg.scene.contact_forces.history_length == env_cfg.decimation
     assert env_cfg.actions.joint_position.use_default_offset
-    assert env_cfg.actions.joint_position.scale == 0.25
+    assert env_cfg.actions.joint_position.scale == {
+        ".*_wrist_.*_joint": 0.05,
+        "^(?!.*_wrist_.*_joint$).*": 0.25,
+    }
     assert env_cfg.actions.joint_position.clip is None
 
     # Sim2Real 域随机化、全向指令、20% 站立与非脚碰地终止
@@ -146,6 +149,7 @@ def test_humanoid_amp_registration_adaptive_gait_and_sim2real_cfg():
     assert env_cfg.rewards.both_feet_airborne is not None
     assert env_cfg.rewards.hip_roll_inward is not None
     assert env_cfg.rewards.default_pose_standing is not None
+    assert not hasattr(env_cfg.rewards, "adaptive_swing_clearance")
 
     env_cfg.play_mode()
     assert env_cfg.events.add_base_mass is None
@@ -160,45 +164,60 @@ def test_humanoid_amp_registration_adaptive_gait_and_sim2real_cfg():
     assert amp_runner.clip_actions == 100.0
     assert amp_runner.actor.hidden_dims == [512, 256, 128]
     assert amp_runner.critic.hidden_dims == [512, 256, 128]
+    assert amp_runner.algorithm.entropy_coef == pytest.approx(0.0015)
     assert amp_runner.algorithm.amp["schema_version"] == HUMANOID_AMP_SCHEMA_VERSION
     assert amp_runner.algorithm.amp["joint_names"] == list(HUMANOID_DOF_ORDER)
+    assert amp_runner.algorithm.amp["style_weight"] == pytest.approx(6.0)
     assert amp_runner.algorithm.amp["exclude_feature_groups"] == ["root_linear_velocity_body"]
+    assert len(amp_runner.algorithm.amp["exclude_joint_names"]) == 4
     assert amp_runner.algorithm.amp["style_active_gate"] is True
 
 
 def test_discriminator_head_weight_decay_and_feature_exclusion_and_active_gate(monkeypatch):
-    indices = _resolve_feature_indices(27, ("root_linear_velocity_body",))
-    assert len(indices) == 73
+    wrists = (
+        "left_wrist_roll_joint",
+        "left_wrist_pitch_joint",
+        "right_wrist_roll_joint",
+        "right_wrist_pitch_joint",
+    )
+    indices = _resolve_feature_indices(HUMANOID_DOF_ORDER, ("root_linear_velocity_body",), wrists)
+    assert len(indices) == 65
     slices = make_feature_slices(27)
     excluded = set(range(*slices["root_linear_velocity_body"]))
+    for w in wrists:
+        j = HUMANOID_DOF_ORDER.index(w)
+        excluded.update((j, 27 + j))
     assert excluded.isdisjoint(set(indices.tolist()))
 
     cfg = AmpDiscriminatorConfig(
         hidden_dims=(64, 32),
-        learning_rate=1e-4,
+        learning_rate=5e-5,
         gradient_penalty=10.0,
         weight_decay=1e-3,
         head_weight_decay=1e-1,
+        input_noise_std=0.05,
     )
-    trainer = AmpDiscriminatorTrainer(cfg, feature_dim=73, schema_version=HUMANOID_AMP_SCHEMA_VERSION)
+    trainer = AmpDiscriminatorTrainer(cfg, feature_dim=65, schema_version=HUMANOID_AMP_SCHEMA_VERSION)
     assert len(trainer.optimizer.param_groups) == 2
     assert trainer.optimizer.param_groups[0]["weight_decay"] == pytest.approx(1e-3)
     assert trainer.optimizer.param_groups[1]["weight_decay"] == pytest.approx(1e-1)
-    exp = torch.randn(16, 73)
-    pol = torch.randn(16, 73)
+    exp = torch.randn(16, 65)
+    pol = torch.randn(16, 65)
     metrics = trainer.update(exp, exp + 0.1, pol, pol + 0.1, pair_dt=0.02)
     assert all(np.isfinite(v) for v in metrics.values())
-    restored = AmpDiscriminatorTrainer(cfg, feature_dim=73, schema_version=HUMANOID_AMP_SCHEMA_VERSION)
+    # style_reward 推理时应为确定性无噪声结果
+    torch.testing.assert_close(trainer.model.style_reward(exp, exp + 0.1), trainer.model.style_reward(exp, exp + 0.1))
+    restored = AmpDiscriminatorTrainer(cfg, feature_dim=65, schema_version=HUMANOID_AMP_SCHEMA_VERSION)
     restored.load_checkpoint(copy.deepcopy(trainer.checkpoint()))
 
     # 验证 style_active_gate 只给前进/转向行走加风格分且仅将其写入 replay
     algorithm = object.__new__(AmpPPO)
     algorithm.device = "cpu"
-    algorithm.pair_dt, algorithm.task_weight, algorithm.style_weight = 0.02, 1.0, 2.0
+    algorithm.pair_dt, algorithm.task_weight, algorithm.style_weight = 0.02, 1.0, 6.0
     algorithm.feature_indices = indices
     algorithm.style_active_gate = True
     algorithm.terminal_pairs = 0
-    algorithm.replay = AmpReplayBuffer(16, "cpu", feature_dim=73)
+    algorithm.replay = AmpReplayBuffer(16, "cpu", feature_dim=65)
     algorithm.amp_trainer = SimpleNamespace(
         model=SimpleNamespace(
             normalizer=SimpleNamespace(count=torch.tensor(1)),
@@ -216,8 +235,8 @@ def test_discriminator_head_weight_decay_and_feature_exclusion_and_active_gate(m
     }
     rewards = torch.tensor([0.1, 0.2, 0.3])
     algorithm.process_env_step(None, rewards, torch.zeros(3), {"amp_transition": pair})
-    # env 0/2 活跃: + 2.0 * 0.02 * 0.5 = +0.02；env 1 站立/后退: +0.0
-    torch.testing.assert_close(recorded["reward"], torch.tensor([0.12, 0.20, 0.32]))
+    # env 0/2 活跃: + 6.0 * 0.02 * 0.5 = +0.06；env 1 站立/后退: +0.0
+    torch.testing.assert_close(recorded["reward"], torch.tensor([0.16, 0.20, 0.36]))
     assert algorithm.replay.size == 2
 
 

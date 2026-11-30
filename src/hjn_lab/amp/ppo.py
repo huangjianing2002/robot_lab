@@ -16,9 +16,15 @@ from hjn_lab.amp.sampler import MotionTimeSampler
 from hjn_lab.assets.robots.hunter130 import HUNTER130_DOF_ORDER
 
 
-def _resolve_feature_indices(dof: int, exclude_groups) -> torch.Tensor | None:
-    """按切片名称排除不参与判别的特征组（如 root_linear_velocity_body）。"""
-    if not exclude_groups:
+def _resolve_feature_indices(joint_names_or_dof, exclude_groups=(), exclude_joint_names=()) -> torch.Tensor | None:
+    """按特征切片名或指定关节名（同时排除其 q 与 dq）筛选参与判别的 AMP 特征列。"""
+    if isinstance(joint_names_or_dof, int):
+        dof = joint_names_or_dof
+        joint_names = ()
+    else:
+        joint_names = tuple(joint_names_or_dof)
+        dof = len(joint_names)
+    if not exclude_groups and not exclude_joint_names:
         return None
     slices = make_feature_slices(dof)
     unknown = [name for name in exclude_groups if name not in slices]
@@ -28,6 +34,17 @@ def _resolve_feature_indices(dof: int, exclude_groups) -> torch.Tensor | None:
     for name in exclude_groups:
         start, end = slices[name]
         keep[start:end] = False
+    if exclude_joint_names:
+        if not joint_names:
+            raise ValueError("排除指定关节特征时必须提供 joint_names 列表")
+        name_to_idx = {name: idx for idx, name in enumerate(joint_names)}
+        missing = [name for name in exclude_joint_names if name not in name_to_idx]
+        if missing:
+            raise ValueError(f"未知的AMP排除关节名: {missing}")
+        for name in exclude_joint_names:
+            j = name_to_idx[name]
+            keep[j] = False
+            keep[dof + j] = False
     indices = np.flatnonzero(keep)
     if len(indices) == 0:
         raise ValueError("AMP特征组不能全部排除")
@@ -49,7 +66,8 @@ class AmpPPO(PPO):
         schema_version = str(amp.get("schema_version", SCHEMA_VERSION))
         raw_feature_dim = 2 * len(joint_names) + 22
         exclude_groups = tuple(amp.get("exclude_feature_groups", ()))
-        indices = _resolve_feature_indices(len(joint_names), exclude_groups)
+        exclude_joints = tuple(amp.get("exclude_joint_names", ()))
+        indices = _resolve_feature_indices(joint_names, exclude_groups, exclude_joints)
         self.feature_indices = indices.to(self.device) if indices is not None else None
         feature_dim = raw_feature_dim if self.feature_indices is None else int(len(self.feature_indices))
         self.style_active_gate = bool(amp.get("style_active_gate", False))
@@ -65,6 +83,7 @@ class AmpPPO(PPO):
                 if amp.get("discriminator_head_weight_decay") is None
                 else float(amp["discriminator_head_weight_decay"])
             ),
+            input_noise_std=float(amp.get("discriminator_input_noise_std", 0.0)),
             max_grad_norm=float(amp.get("discriminator_max_grad_norm", 5.0)),
         )
         self.amp_trainer = AmpDiscriminatorTrainer(

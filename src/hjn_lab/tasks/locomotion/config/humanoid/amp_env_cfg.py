@@ -148,7 +148,7 @@ class HumanoidAmpRewardsCfg:
         },
     )
 
-    # 4. 速度自适应交替步态 + 直接抑制双脚蹦跳（全部对站立指令门控）
+    # 4. 轻量交替步态防蹦跳兜底（把抬脚高度、膝盖弯度和摆臂完全交给 AMP 风格奖励塑造）
     both_feet_airborne = RewTerm(
         func=mdp.both_feet_airborne,
         weight=-2.5,
@@ -161,7 +161,7 @@ class HumanoidAmpRewardsCfg:
     )
     feet_air_time = RewTerm(
         func=mdp.feet_air_time_positive_biped,
-        weight=1.5,
+        weight=0.6,
         params={
             "command_name": "base_velocity",
             "threshold": 0.35,
@@ -172,7 +172,7 @@ class HumanoidAmpRewardsCfg:
     )
     adaptive_gait_swing_force = RewTerm(
         func=mdp.adaptive_gait_swing_force,
-        weight=1.0,
+        weight=0.4,
         params={
             "command_name": "base_velocity",
             "delta_t": 0.02,
@@ -184,7 +184,7 @@ class HumanoidAmpRewardsCfg:
     )
     adaptive_gait_stance_force = RewTerm(
         func=mdp.adaptive_gait_stance_force,
-        weight=0.6,
+        weight=0.3,
         params={
             "command_name": "base_velocity",
             "delta_t": 0.02,
@@ -196,22 +196,11 @@ class HumanoidAmpRewardsCfg:
     )
     adaptive_gait_stance_speed = RewTerm(
         func=mdp.adaptive_gait_stance_speed,
-        weight=0.6,
+        weight=0.3,
         params={
             "command_name": "base_velocity",
             "delta_t": 0.02,
             "speed_scale": 25.0,
-            "asset_cfg": SceneEntityCfg("robot", body_names=list(HUMANOID_FOOT_LINK_NAMES), preserve_order=True),
-        },
-    )
-    adaptive_swing_clearance = RewTerm(
-        func=mdp.adaptive_swing_clearance,
-        weight=0.6,
-        params={
-            "command_name": "base_velocity",
-            "target_height": 0.08,
-            "std": 0.035,
-            "delta_t": 0.02,
             "asset_cfg": SceneEntityCfg("robot", body_names=list(HUMANOID_FOOT_LINK_NAMES), preserve_order=True),
         },
     )
@@ -327,7 +316,7 @@ class HumanoidAmpRewardsCfg:
     )
     waist_walking = RewTerm(
         func=mdp.joint_deviation_walking_l1,
-        weight=-0.3,
+        weight=-0.15,
         params={
             "command_name": "base_velocity",
             "asset_cfg": SceneEntityCfg("robot", joint_names=["waist_.*_joint"]),
@@ -335,7 +324,7 @@ class HumanoidAmpRewardsCfg:
     )
     wrist_posture = RewTerm(
         func=mdp.joint_deviation_l1,
-        weight=-0.2,
+        weight=-0.3,
         params={"asset_cfg": SceneEntityCfg("robot", joint_names=[".*_wrist_.*_joint"])},
     )
 
@@ -367,11 +356,14 @@ class HumanoidAmpEnvCfg(HumanoidFlatEnvCfg):
         self.scene.num_envs = 4096
         self.scene.contact_forces.history_length = self.decimation
 
-        # 以自然微屈站姿为中心、统一 0.25 缩放（避免 (lo+hi)/2 导致的开局外八字深蹲与暴摔锁死）。
+        # 以自然微屈站姿为中心：主体 23 轴统一 0.25 缩放，4 个腕关节单独用 0.05 小幅缩放抑制无意义高频晃动。
         action = self.actions.joint_position
         action.use_default_offset = True
         action.offset = 0.0
-        action.scale = 0.25
+        action.scale = {
+            ".*_wrist_.*_joint": 0.05,
+            "^(?!.*_wrist_.*_joint$).*": 0.25,
+        }
         action.clip = None
 
         # 全向指令范围（含倒退、横移、大转向、20% 原地站立）
